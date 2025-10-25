@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+   <head>
+  <meta charset="UTF-8" />
+  <title>Categorías</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="container mt-4">
+
+  <h1 class="mb-4 text-center">Gestión de Categorías</h1>
+
+  <!-- Mensajes -->
+  <div th:if="${ok}"  class="alert alert-success" th:text="${ok}"></div>
+  <div th:if="${err}" class="alert alert-danger"  th:text="${err}"></div>
+
+  <!-- Tabla -->
+  <table class="table table-striped align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th style="width:180px;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="c : ${categorias}">
+        <td th:text="${c.id}">1</td>
+        <td th:text="${c.nombre}">Ejemplo</td>
+        <td th:text="${c.descripcion}">Descripción</td>
+        <td>
+          <a th:href="@{/categorias/editar/{id}(id=${c.id})}" class="btn btn-warning btn-sm">Editar</a>
+          <a th:href="@{/categorias/eliminar/{id}(id=${c.id})}" class="btn btn-danger btn-sm"
+             onclick="return confirm('¿Seguro que deseas eliminar esta categoría?');">Eliminar</a>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(categorias)}">
+        <td colspan="4" class="text-center text-muted">Sin categorías registradas</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Formulario crear -->
+  <h2 class="mt-4">Agregar nueva categoría</h2>
+  <form th:action="@{/categorias}" th:object="${categoria}" method="post" class="row g-3">
+    <div class="col-md-6">
+      <label for="nombre" class="form-label">Nombre</label>
+      <input id="nombre" th:field="*{nombre}" class="form-control" required />
+    </div>
+    <div class="col-12">
+      <label for="descripcion" class="form-label">Descripción</label>
+      <textarea id="descripcion" th:field="*{descripcion}" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-success">Guardar</button>
+    </div>
+  </form>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
